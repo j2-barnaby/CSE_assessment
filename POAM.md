@@ -49,7 +49,7 @@ This register defines the **R-xx** references used in the post-remediation check
 - **Rules:** ASD V-222584; Web SRG V-264356, V-264357
 - **Issue:** `gen_certs.sh` creates a self-signed ECDSA P-384 / SHA-384 certificate for `localhost`. Browsers warn, and clients can't chain it to DoD PKI.
 - **Why not fixed now:** DoD PKI certificates are only issued to registered DoD systems.
-- **Compensating controls:** key is generated locally, `chmod 600`, mounted read-only into nginx and never baked into the image; 365-day validity.
+- **Compensating controls:** key is generated locally, `chmod 640` (owner and the nginx group only), mounted read-only into nginx and never baked into the image; 365-day validity.
 - **Fix:** request a server certificate from the Company X / DoD PKI CA and replace `certs/nginx.crt` and `nginx.key`. No code change needed.
 - **Target:** before production.
 
@@ -99,7 +99,7 @@ This register defines the **R-xx** references used in the post-remediation check
 ## R-09 – TLS private key storage
 
 - **Rule:** Web SRG V-264357
-- **Issue:** The TLS key is protected by file permissions (600, read-only mount), not an HSM or key vault.
+- **Issue:** The TLS key is protected by file permissions (640, owner and nginx group only; read-only mount), not an HSM or key vault.
 - **Fix:** store it in the organisation's key vault or HSM and inject it at deploy time.
 - **Target:** before production (together with R-02).
 
