@@ -1,0 +1,99 @@
+
+=================== Tool versions ===================
+nmap      Nmap version 7.991 ( https://nmap.org )
+sslscan   [1;34m		2.1.5
+gobuster  gobuster version 3.8.2
+ffuf      Fuzz Faster U Fool - v2.3.0
+openssl   OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)
+curl      curl 8.23.0 (x86_64-pc-linux-gnu) libcurl/8.23.0 OpenSSL/3.6.3 zlib/1.3.2 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.23.3 libssh2/1.11.1 nghttp2/1.70.0 ngtcp2/1.24.0 nghttp3/1.17.0 mit-krb5/1.22.1 OpenLDAP/2.6.14
+
+=================== 1. Full TCP port + service scan (before: 22 ssh, 23 telnet, 443 'http nginx 1.31.8') ===================
+22/tcp  open  ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.19 (Ubuntu Linux; protocol 2.0)
+23/tcp  open  telnet
+80/tcp  open  http     nginx
+443/tcp open  ssl/http nginx
+Nmap done: 1 IP address (1 host up) scanned in 48.00 seconds
+
+=================== 2. TLS cipher enumeration (before: no TLS at all on 443) ===================
+443/tcp open  https
+|   TLSv1.2: 
+|       TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (secp384r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 (secp384r1) - A
+|_  least strength: A
+
+=================== 3. sslscan (before: every protocol 'disabled', certificate unparseable) ===================
+  SSL/TLS Protocols:
+SSLv2     disabled
+SSLv3     disabled
+TLSv1.0   disabled
+TLSv1.1   disabled
+TLSv1.2   enabled
+TLSv1.3   enabled
+
+  TLS Fallback SCSV:
+Server supports TLS Fallback SCSV
+
+  TLS renegotiation:
+Session renegotiation not supported
+
+  TLS Compression:
+Compression disabled
+
+  Heartbleed:
+  Supported Server Cipher(s):
+Preferred TLSv1.3  256 bits  TLS_AES_256_GCM_SHA384        Curve P-384 DHE 384
+Accepted  TLSv1.3  128 bits  TLS_AES_128_GCM_SHA256        Curve P-384 DHE 384
+Preferred TLSv1.2  256 bits  ECDHE-ECDSA-AES256-GCM-SHA384 Curve P-384 DHE 384
+Accepted  TLSv1.2  128 bits  ECDHE-ECDSA-AES128-GCM-SHA256 Curve P-384 DHE 384
+
+  Server Key Exchange Group(s):
+Signature Algorithm: ecdsa-with-SHA384
+Subject:  localhost
+Issuer:   localhost
+
+=================== 4. Explicit protocol tests (before: TLS 1.2/1.3 handshakes failed - plain HTTP) ===================
+tls1     Cipher is (NONE)
+tls1_1   Cipher is (NONE)
+tls1_2   Cipher is ECDHE-ECDSA-AES256-GCM-SHA384
+tls1_3   Cipher is TLS_AES_256_GCM_SHA384
+ChaCha20 (not NIST) -> Cipher is (NONE)
+
+=================== 5. HTTP vs HTTPS behaviour (before: HTTP served on 443, port 80 closed) ===================
+http://192.168.65.128/            -> 301 https://192.168.65.128/
+http://192.168.65.128:443/        -> 400
+https://192.168.65.128/           -> 302 https://192.168.65.128/login
+port 5000 -> blocked
+HTTP/2 401 
+server: nginx
+set-cookie: __Host-session=eyJjc3JmIjoieFo0M18wOF9MbnBoWXMyZXhkUG1yN1dKdTJjQS02VnBOSFNVMEhhcnFCYyJ9.awngGg.Pwd6H_GDLxegTUxeCsvlNZmn7DQ; Secure; HttpOnly; Path=/; SameSite=Strict
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'
+
+=================== 6. Directory brute force - gobuster (before: /upload 405 reachable anonymously) ===================
+decrypt              (Status: 302) [Size: 199] [--> /login]
+delete               (Status: 405) [Size: 1056]
+login                (Status: 200) [Size: 1662]
+logout               (Status: 405) [Size: 1056]
+register             (Status: 200) [Size: 2161]
+upload               (Status: 405) [Size: 1056]
+decrypt              (Status: 302) [Size: 199] [--> /login]
+delete               (Status: 405) [Size: 1056]
+login                (Status: 200) [Size: 1662]
+logout               (Status: 405) [Size: 1056]
+register             (Status: 200) [Size: 2161]
+upload               (Status: 405) [Size: 1056]
+
+=================== 7. Directory brute force - ffuf (same wordlist as ffuf_before.json) ===================
+/             302  -> /login
+/decrypt      302  -> /login
+/delete       405  -> 
+/login        200  -> 
+/logout       405  -> 
+/register     200  -> 
+/upload       405  -> 
+
+=================== 8. Rate limiting seen from outside (brute-force throttling) ===================
+400 400 400 400 400 400 400 400 400 400 400 429 429 429 429 

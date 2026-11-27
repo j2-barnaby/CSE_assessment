@@ -1,0 +1,8 @@
+HTTP/2 401 
+server: nginx
+set-cookie: __Host-session=eyJjc3JmIjoieFo0M18wOF9MbnBoWXMyZXhkUG1yN1dKdTJjQS02VnBOSFNVMEhhcnFCYyJ9.awngGg.Pwd6H_GDLxegTUxeCsvlNZmn7DQ; Secure; HttpOnly; Path=/; SameSite=Strict
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'

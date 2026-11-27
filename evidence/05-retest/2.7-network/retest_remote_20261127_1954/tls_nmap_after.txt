@@ -1,0 +1,18 @@
+# Nmap 7.991 scan initiated Fri Nov 27 19:55:05 2026 as: /usr/lib/nmap/nmap --privileged --script ssl-enum-ciphers -p 443 -oN tls_nmap_after.txt 192.168.65.128
+Nmap scan report for 192.168.65.128
+Host is up (0.00026s latency).
+
+PORT    STATE SERVICE
+443/tcp open  https
+| ssl-enum-ciphers: 
+|   TLSv1.2: 
+|     ciphers: 
+|       TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (secp384r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 (secp384r1) - A
+|     compressors: 
+|       NULL
+|     cipher preference: server
+|_  least strength: A
+MAC Address: 00:0C:29:02:54:2C (VMware)
+
+# Nmap done at Fri Nov 27 19:55:06 2026 -- 1 IP address (1 host up) scanned in 0.72 seconds

@@ -1,0 +1,50 @@
+Version: 2.1.5
+OpenSSL 3.6.3 9 Jun 2026
+
+Connected to 192.168.65.128
+
+Testing SSL server 192.168.65.128 on port 443 using SNI name 192.168.65.128
+
+  SSL/TLS Protocols:
+SSLv2     disabled
+SSLv3     disabled
+TLSv1.0   disabled
+TLSv1.1   disabled
+TLSv1.2   enabled
+TLSv1.3   enabled
+
+  TLS Fallback SCSV:
+Server supports TLS Fallback SCSV
+
+  TLS renegotiation:
+Session renegotiation not supported
+
+  TLS Compression:
+Compression disabled
+
+  Heartbleed:
+TLSv1.3 not vulnerable to heartbleed
+TLSv1.2 not vulnerable to heartbleed
+
+  Supported Server Cipher(s):
+Preferred TLSv1.3  256 bits  TLS_AES_256_GCM_SHA384        Curve P-384 DHE 384
+Accepted  TLSv1.3  128 bits  TLS_AES_128_GCM_SHA256        Curve P-384 DHE 384
+Preferred TLSv1.2  256 bits  ECDHE-ECDSA-AES256-GCM-SHA384 Curve P-384 DHE 384
+Accepted  TLSv1.2  128 bits  ECDHE-ECDSA-AES128-GCM-SHA256 Curve P-384 DHE 384
+
+  Server Key Exchange Group(s):
+TLSv1.3  128 bits  secp256r1 (NIST P-256)
+TLSv1.3  192 bits  secp384r1 (NIST P-384)
+TLSv1.2  192 bits  secp384r1 (NIST P-384)
+
+  SSL Certificate:
+Signature Algorithm: ecdsa-with-SHA384
+ECC Curve Name:      secp384r1
+ECC Key Strength:    192
+
+Subject:  localhost
+Altnames: DNS:localhost, IP Address:127.0.0.1
+Issuer:   localhost
+
+Not valid before: Nov 19 01:04:35 2026 GMT
+Not valid after:  Nov 19 01:04:35 2027 GMT

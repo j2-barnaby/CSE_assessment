@@ -1,0 +1,98 @@
+Connecting to 192.168.65.128
+Can't use SSL_get_servername
+depth=0 C=GB, O=Company X, CN=localhost
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 C=GB, O=Company X, CN=localhost
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C=GB, O=Company X, CN=localhost
+   i:C=GB, O=Company X, CN=localhost
+   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Nov 19 01:04:35 2026 GMT; NotAfter: Nov 19 01:04:35 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIICFzCCAZ6gAwIBAgIUBj5RhYlBUv/7tjj7CSYO6s1Y/lUwCgYIKoZIzj0EAwMw
+NTELMAkGA1UEBhMCR0IxEjAQBgNVBAoMCUNvbXBhbnkgWDESMBAGA1UEAwwJbG9j
+YWxob3N0MB4XDTI2MTExOTAxMDQzNVoXDTI3MTExOTAxMDQzNVowNTELMAkGA1UE
+BhMCR0IxEjAQBgNVBAoMCUNvbXBhbnkgWDESMBAGA1UEAwwJbG9jYWxob3N0MHYw
+EAYHKoZIzj0CAQYFK4EEACIDYgAEyn1LX8IzLMJJ6MNd19nxU5FIFfGKmqNQAiTN
+FKfHmfAqx5DFgWOmFlc2HA3qQwZ0zR2nANSVEwxAEqhiljHhEpfPX2mPZIMJHzMG
+jxM1O+xat5/kxMpv7Zkvl4BDIwDao28wbTAdBgNVHQ4EFgQUaeTzGJRZHdiGsFw8
+FBhdO4QccgswHwYDVR0jBBgwFoAUaeTzGJRZHdiGsFw8FBhdO4QccgswDwYDVR0T
+AQH/BAUwAwEB/zAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwCgYIKoZIzj0E
+AwMDZwAwZAIwDlsrw7Lfme8SjN33az+IIWDKwyOl1P5DByCTrhue8l5s2m1GwCaL
+MBymgWX1xBRMAjAMOpbdzVgl0kUKmPaXCHGixjtAOvTNQEEt+fsqROi9gWw6w48h
+xgOtkjjRWOfVKiA=
+-----END CERTIFICATE-----
+subject=C=GB, O=Company X, CN=localhost
+issuer=C=GB, O=Company X, CN=localhost
+---
+No client certificate CA names sent
+Peer signing digest: SHA384
+Peer signature type: ecdsa_secp384r1_sha384
+Peer Temp Key: ECDH, secp384r1, 384 bits
+---
+SSL handshake has read 1101 bytes and written 1841 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 384 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---
+DONE
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: AB66FCD109689F5A59B94FAAB9056F8510D3430580E6B951E0A01B8FE3528B66
+    Session-ID-ctx: 
+    Resumption PSK: F1BD370F1A76CDB533495E8810036060345E9923E7832A8DCF4C754CD6999A98C0C9F6FBF99FBAF35BA3BF197708CAF6
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 600 (seconds)
+    TLS session ticket:
+    0000 - 29 51 7d 9b 6b a7 30 15-6a be b1 ce 2d b1 0d e6   )Q}.k.0.j...-...
+    0010 - 81 40 11 d9 c5 e2 fd 61-e9 23 96 56 5d 59 4f e3   .@.....a.#.V]YO.
+
+    Start Time: 1795809306
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 994347BBB4D219CA84928A5F7EAD70F63D1072A8C517F60B920E146C4F83F7CD
+    Session-ID-ctx: 
+    Resumption PSK: 01A9D8F4337D84DA8A0BD85BDCB30871810516B811FAA90ECD7655C055D7CD0D4DE6B1AC72F2936B22C4000717F43C56
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 600 (seconds)
+    TLS session ticket:
+    0000 - c9 e9 ca 0d 68 a3 5c 69-45 e0 16 6f 7c 87 15 ef   ....h.\iE..o|...
+    0010 - 31 16 29 be 4e 91 f3 0e-97 fe 06 e2 ea 61 27 63   1.).N........a'c
+
+    Start Time: 1795809306
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK

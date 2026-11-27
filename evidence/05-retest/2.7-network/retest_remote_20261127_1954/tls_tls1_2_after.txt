@@ -1,0 +1,63 @@
+Connecting to 192.168.65.128
+Can't use SSL_get_servername
+depth=0 C=GB, O=Company X, CN=localhost
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 C=GB, O=Company X, CN=localhost
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C=GB, O=Company X, CN=localhost
+   i:C=GB, O=Company X, CN=localhost
+   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Nov 19 01:04:35 2026 GMT; NotAfter: Nov 19 01:04:35 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIICFzCCAZ6gAwIBAgIUBj5RhYlBUv/7tjj7CSYO6s1Y/lUwCgYIKoZIzj0EAwMw
+NTELMAkGA1UEBhMCR0IxEjAQBgNVBAoMCUNvbXBhbnkgWDESMBAGA1UEAwwJbG9j
+YWxob3N0MB4XDTI2MTExOTAxMDQzNVoXDTI3MTExOTAxMDQzNVowNTELMAkGA1UE
+BhMCR0IxEjAQBgNVBAoMCUNvbXBhbnkgWDESMBAGA1UEAwwJbG9jYWxob3N0MHYw
+EAYHKoZIzj0CAQYFK4EEACIDYgAEyn1LX8IzLMJJ6MNd19nxU5FIFfGKmqNQAiTN
+FKfHmfAqx5DFgWOmFlc2HA3qQwZ0zR2nANSVEwxAEqhiljHhEpfPX2mPZIMJHzMG
+jxM1O+xat5/kxMpv7Zkvl4BDIwDao28wbTAdBgNVHQ4EFgQUaeTzGJRZHdiGsFw8
+FBhdO4QccgswHwYDVR0jBBgwFoAUaeTzGJRZHdiGsFw8FBhdO4QccgswDwYDVR0T
+AQH/BAUwAwEB/zAaBgNVHREEEzARgglsb2NhbGhvc3SHBH8AAAEwCgYIKoZIzj0E
+AwMDZwAwZAIwDlsrw7Lfme8SjN33az+IIWDKwyOl1P5DByCTrhue8l5s2m1GwCaL
+MBymgWX1xBRMAjAMOpbdzVgl0kUKmPaXCHGixjtAOvTNQEEt+fsqROi9gWw6w48h
+xgOtkjjRWOfVKiA=
+-----END CERTIFICATE-----
+subject=C=GB, O=Company X, CN=localhost
+issuer=C=GB, O=Company X, CN=localhost
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: ECDH, secp384r1, 384 bits
+---
+SSL handshake has read 929 bytes and written 473 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384
+Protocol: TLSv1.2
+Server public key is 384 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-ECDSA-AES256-GCM-SHA384
+    Session-ID: A0F579A19243704381BAF01D68D0E3D70BD403C4FED54A7070B1E20E64E09C84
+    Session-ID-ctx: 
+    Master-Key: 13D7C43FE1162B2BF3684A356108B6D63D2AFBC4001504DFE85B14986F5E5F0477ADF6E18D0AAFBC7836E64DAD5A3D43
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1795809306
+    Timeout   : 7200 (sec)
+    Verify return code: 18 (self-signed certificate)
+    Extended master secret: yes
+---
+DONE
